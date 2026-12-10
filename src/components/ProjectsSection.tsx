@@ -1,14 +1,19 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { FolderGit2, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, FolderGit2, Sparkles } from "lucide-react";
 import { portfolioData, ProjectItem } from "@/data/portfolio";
 
 const categories = ["All", "Full-Stack", "Data & BI", "AI / ML", "Automation"] as const;
 type CategoryFilter = (typeof categories)[number];
 
-export function ProjectsSection() {
+export function ProjectsSection({
+  isStandalonePage = false,
+}: {
+  isStandalonePage?: boolean;
+}) {
   const [selected, setSelected] = useState<CategoryFilter>("All");
 
   const filteredProjects: ProjectItem[] =
@@ -17,8 +22,25 @@ export function ProjectsSection() {
       : portfolioData.projects.filter((p) => p.category === selected);
 
   return (
-    <section id="projects" className="relative py-24 sm:py-32 border-t border-neutral-200/80 dark:border-neutral-800 bg-neutral-50/40 dark:bg-[#0f0f14] transition-colors duration-300">
+    <section
+      id="projects"
+      className={`relative border-t border-neutral-200/80 dark:border-neutral-800 bg-neutral-50/45 dark:bg-white/[0.02] transition-colors duration-300 ${
+        isStandalonePage ? "pt-32 pb-24 sm:pt-36 sm:pb-32" : "py-24 sm:py-32"
+      }`}
+    >
       <div className="mx-auto max-w-6xl px-6">
+        {isStandalonePage && (
+          <div className="mb-6">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2 text-xs font-mono font-medium text-neutral-600 dark:text-neutral-400 transition-colors hover:text-[#7c5cff] dark:hover:text-[#9b82ff]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Back to Home
+            </Link>
+          </div>
+        )}
+
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -29,9 +51,15 @@ export function ProjectsSection() {
             <span className="font-mono text-xs uppercase tracking-widest text-[#7c5cff]">
               03 / Featured Projects
             </span>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-[#0f0f12] dark:text-white">
-              AI, Data &amp; Full-Stack Engineering
-            </h2>
+            {isStandalonePage ? (
+              <h1 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0f0f12] dark:text-white">
+                AI, Data &amp; Full-Stack Engineering
+              </h1>
+            ) : (
+              <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-[#0f0f12] dark:text-white">
+                AI, Data &amp; Full-Stack Engineering
+              </h2>
+            )}
           </motion.div>
 
           {/* Category Filter */}
@@ -121,6 +149,18 @@ export function ProjectsSection() {
             ))}
           </AnimatePresence>
         </motion.div>
+
+        {!isStandalonePage && (
+          <div className="mt-10 flex justify-center sm:justify-end">
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-2 rounded-full border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#14141b] px-5 py-2.5 text-xs font-semibold text-[#0f0f12] dark:text-white shadow-xs transition-all hover:border-[#7c5cff] hover:text-[#7c5cff] dark:hover:text-[#9b82ff]"
+            >
+              Open Projects Page
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

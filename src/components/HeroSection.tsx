@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   AnimatePresence,
   motion,
@@ -171,12 +172,12 @@ export function HeroSection() {
                 Hire Me
               </a>
 
-              <a
-                href="#projects"
+              <Link
+                href="/projects"
                 className="text-xs font-semibold text-[#0f0f12] dark:text-white underline underline-offset-4 decoration-2 decoration-[#0f0f12] dark:decoration-white transition-colors hover:text-[#7c5cff] hover:decoration-[#7c5cff]"
               >
                 See Portfolio
-              </a>
+              </Link>
 
               <div className="flex items-center gap-2">
                 <a

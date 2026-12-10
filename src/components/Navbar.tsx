@@ -1,20 +1,23 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 
 const navItems = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Skills", href: "#skills" },
-  { label: "Education", href: "#education" },
+  { label: "Home", href: "/#home" },
+  { label: "About", href: "/#about" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Projects", href: "/projects" },
+  { label: "Skills", href: "/#skills" },
+  { label: "Education", href: "/#education" },
 ];
 
 export function Navbar() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
@@ -62,8 +65,8 @@ export function Navbar() {
 
       <div className="relative mx-auto flex max-w-6xl items-center justify-between px-6">
         {/* Left: Brand mark + brand name */}
-        <a
-          href="#home"
+        <Link
+          href="/"
           className="group flex items-center gap-2.5 text-sm font-bold tracking-tight text-[#0f0f12] dark:text-white"
         >
           <span className="flex h-7 w-7 items-center justify-center rounded-full shadow-sm transition-transform group-hover:scale-105">
@@ -86,19 +89,26 @@ export function Navbar() {
             {portfolioData.profile.shortName}
             <span className="text-[#7c5cff]">.dev</span>
           </span>
-        </a>
+        </Link>
 
         {/* Center: Clean horizontal nav links */}
         <nav className="hidden md:flex items-center gap-7">
-          {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="text-sm font-semibold text-[#0f0f12] dark:text-neutral-200 transition-colors hover:text-[#7c5cff] dark:hover:text-[#9b82ff]"
-            >
-              {item.label}
-            </a>
-          ))}
+          {navItems.map((item) => {
+            const isActive = item.href === "/projects" && pathname === "/projects";
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`text-sm font-semibold transition-colors hover:text-[#7c5cff] dark:hover:text-[#9b82ff] ${
+                  isActive
+                    ? "text-[#7c5cff] dark:text-[#9b82ff]"
+                    : "text-[#0f0f12] dark:text-neutral-200"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         {/* Right: Theme Toggle + Outlined Contact Me button */}
@@ -117,12 +127,12 @@ export function Navbar() {
             )}
           </button>
 
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             className="hidden sm:inline-flex items-center justify-center rounded-md border border-neutral-800 dark:border-neutral-600 bg-white dark:bg-[#16161e] px-4 py-2 text-xs font-semibold text-[#0f0f12] dark:text-white transition-all hover:bg-[#0f0f12] hover:text-white dark:hover:bg-[#7c5cff] dark:hover:border-[#7c5cff]"
           >
             Contact Me
-          </a>
+          </Link>
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -141,23 +151,30 @@ export function Navbar() {
           className="md:hidden border-b border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-[#0f0f14]/95 backdrop-blur-xl px-6 py-4"
         >
           <div className="flex flex-col gap-2">
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="rounded-md px-3 py-2 text-sm font-medium text-neutral-700 dark:text-neutral-200 hover:bg-[#7c5cff]/10 hover:text-[#7c5cff]"
-              >
-                {item.label}
-              </a>
-            ))}
-            <a
-              href="#contact"
+            {navItems.map((item) => {
+              const isActive = item.href === "/projects" && pathname === "/projects";
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`rounded-md px-3 py-2 text-sm font-medium hover:bg-[#7c5cff]/10 hover:text-[#7c5cff] ${
+                    isActive
+                      ? "bg-[#7c5cff]/10 text-[#7c5cff] dark:text-[#9b82ff]"
+                      : "text-neutral-700 dark:text-neutral-200"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+            <Link
+              href="/#contact"
               onClick={() => setMobileOpen(false)}
               className="mt-1 inline-flex items-center justify-center rounded-md border border-neutral-800 dark:border-neutral-600 px-4 py-2 text-xs font-semibold text-[#0f0f12] dark:text-white"
             >
               Contact Me
-            </a>
+            </Link>
           </div>
         </motion.div>
       )}
