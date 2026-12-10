@@ -67,7 +67,7 @@ export function ExperienceSection() {
               </span>
             </div>
 
-            <ul className="mt-6 space-y-3 text-sm sm:text-base text-neutral-600 dark:text-neutral-300">
+            <ul className="mt-6 space-y-3 text-justify text-sm sm:text-base text-neutral-600 dark:text-neutral-300">
               {portfolioData.experience.highlights.map((item) => (
                 <li key={item} className="flex items-start gap-3">
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#7c5cff]" />
@@ -120,7 +120,7 @@ export function ExperienceSection() {
                       <h4 className="mt-2.5 text-base font-semibold text-[#0f0f12] dark:text-white">
                         {app.name}
                       </h4>
-                      <p className="mt-2 text-xs sm:text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
+                      <p className="mt-2 text-justify text-xs sm:text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
                         {app.description}
                       </p>
                     </div>

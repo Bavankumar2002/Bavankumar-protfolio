@@ -93,11 +93,11 @@ export function ProjectsSection() {
                     {project.subtitle}
                   </p>
 
-                  <p className="mt-4 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
+                  <p className="mt-4 text-justify text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
                     {project.summary}
                   </p>
 
-                  <ul className="mt-4 space-y-2 text-xs sm:text-sm text-neutral-600 dark:text-neutral-300">
+                  <ul className="mt-4 space-y-2 text-justify text-xs sm:text-sm text-neutral-600 dark:text-neutral-300">
                     {project.highlights.map((point) => (
                       <li key={point} className="flex items-start gap-2.5">
                         <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#7c5cff]" />

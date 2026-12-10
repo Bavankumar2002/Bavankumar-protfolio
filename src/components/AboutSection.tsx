@@ -36,7 +36,7 @@ export function AboutSection() {
             transition={{ duration: 0.55 }}
             className="lg:col-span-6 rounded-3xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#14141b] p-6 sm:p-8 shadow-sm shadow-black/5"
           >
-            <div className="space-y-4 text-sm sm:text-base leading-relaxed text-neutral-600 dark:text-neutral-300">
+            <div className="space-y-4 text-justify text-sm sm:text-base leading-relaxed text-neutral-600 dark:text-neutral-300">
               {portfolioData.about.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
@@ -90,7 +90,7 @@ export function AboutSection() {
                   <h3 className="mt-4 text-base font-semibold text-[#0f0f12] dark:text-white">
                     {pillar.title}
                   </h3>
-                  <p className="mt-2 text-xs sm:text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
+                  <p className="mt-2 text-justify text-xs sm:text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
                     {pillar.detail}
                   </p>
                 </motion.div>

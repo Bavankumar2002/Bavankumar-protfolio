@@ -36,7 +36,7 @@ export function ContactSection() {
             <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-[#0f0f12] dark:text-white">
               Ready to build something impactful?
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-neutral-600 dark:text-neutral-300">
+            <p className="mt-4 text-justify text-base leading-relaxed text-neutral-600 dark:text-neutral-300">
               Available for Full-Stack Software Engineering, Python/Backend, Generative AI/ML,
               and Data &amp; BI Analyst roles. Reach out directly via email, phone, or LinkedIn.
             </p>

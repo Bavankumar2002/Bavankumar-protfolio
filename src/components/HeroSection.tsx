@@ -146,7 +146,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.15 }}
-              className="mt-4 max-w-lg text-[15px] leading-relaxed text-neutral-700 dark:text-neutral-300"
+              className="mt-4 max-w-lg text-justify text-[15px] leading-relaxed text-neutral-700 dark:text-neutral-300"
             >
               Hi! I&apos;m <strong className="font-semibold text-[#0f0f12] dark:text-white">{portfolioData.profile.name}</strong>, a Software Engineer{" "}
               <span
