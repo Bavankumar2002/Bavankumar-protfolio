@@ -1,14 +1,48 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
-import { Mail, MapPin, Terminal } from "lucide-react";
+import Image from "next/image";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
+import { Mail, MapPin } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/SocialIcons";
 import { portfolioData } from "@/data/portfolio";
 
 export function HeroSection() {
   const containerRef = useRef<HTMLElement>(null);
   const [roleIndex, setRoleIndex] = useState(0);
+
+  // 3D interactive tilt motion values
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const smoothX = useSpring(mouseX, { stiffness: 120, damping: 18 });
+  const smoothY = useSpring(mouseY, { stiffness: 120, damping: 18 });
+
+  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-14, 14]);
+  const rotateX = useTransform(smoothY, [-0.5, 0.5], [10, -10]);
+  const bgTranslateX = useTransform(smoothX, [-0.5, 0.5], [16, -16]);
+  const bgTranslateY = useTransform(smoothY, [-0.5, 0.5], [12, -12]);
+  const fgTranslateX = useTransform(smoothX, [-0.5, 0.5], [-18, 18]);
+  const fgTranslateY = useTransform(smoothY, [-0.5, 0.5], [-14, 14]);
+
+  const handleHeroMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    mouseX.set(x);
+    mouseY.set(y);
+  };
+
+  const handleHeroMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -190,92 +224,146 @@ export function HeroSection() {
             </motion.div>
           </div>
 
-          {/* Right Column: Clean Purple Typographic Frame ("PY") + Developer Card */}
+          {/* Right Column: 3D Layered Editorial Composition (Reference-style) */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
+            initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.65, delay: 0.15 }}
-            className="lg:col-span-6 relative flex items-center justify-center min-h-[380px] sm:min-h-[430px]"
+            transition={{ duration: 0.7, delay: 0.15 }}
+            onMouseMove={handleHeroMouseMove}
+            onMouseLeave={handleHeroMouseLeave}
+            style={{ perspective: 1100 }}
+            className="lg:col-span-6 relative flex items-center justify-center min-h-[420px] sm:min-h-[490px] select-none"
           >
-            {/* Soft Purple Glow + Giant Bold "PY" Backdrop */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 flex items-center justify-center"
+            <motion.div
+              style={{
+                rotateX,
+                rotateY,
+                transformStyle: "preserve-3d",
+              }}
+              className="relative flex items-center justify-center w-full max-w-[440px] h-[420px] sm:h-[490px]"
             >
-              <div className="h-72 w-72 rounded-full bg-[#7c5cff]/12 blur-2xl" />
-            </div>
-            <div
-              aria-hidden="true"
-              className="pointer-events-none select-none font-black tracking-tighter text-[#7c5cff]/25 text-[13rem] sm:text-[16rem] lg:text-[17.5rem] leading-none"
-            >
-              PY
-            </div>
+              {/* Soft Purple Ambient Glow (deepest layer) */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 flex items-center justify-center"
+                style={{ transform: "translateZ(-60px)" }}
+              >
+                <div className="h-72 w-72 rounded-full bg-[#7c5cff]/20 blur-3xl" />
+              </div>
 
-            {/* Sweeping subtle wave SVG behind the card */}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 420 180"
-              fill="none"
-              className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 w-full h-auto z-10 opacity-45"
-            >
-              <path
-                d="M12 132 C 48 80, 74 162, 114 96 C 154 30, 178 144, 224 78 C 270 12, 294 128, 344 58 C 374 16, 396 64, 412 34"
-                stroke="#7c5cff"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-              />
-            </svg>
-
-            {/* Foreground Monochrome Developer Showcase Card */}
-            <div className="relative z-20 w-full max-w-[340px] rounded-2xl border border-neutral-800 bg-[#0f0f12] p-6 text-white shadow-2xl shadow-[#7c5cff]/15">
-              <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                <div className="flex items-center gap-2">
-                  <Terminal className="h-4 w-4 text-[#7c5cff]" />
-                  <span className="font-mono text-xs font-semibold text-neutral-200">
-                    bavan_dev.py
+              {/* Giant Bold Purple "PY" Backdrop + Vertical Tagline */}
+              <motion.div
+                aria-hidden="true"
+                style={{
+                  x: bgTranslateX,
+                  y: bgTranslateY,
+                  transform: "translateZ(-30px)",
+                }}
+                className="pointer-events-none absolute inset-0 flex items-center justify-center"
+              >
+                <div className="relative flex items-center justify-center">
+                  <span className="font-black tracking-tighter text-[#7c5cff]/85 text-[13.5rem] sm:text-[16.5rem] lg:text-[18rem] leading-none">
+                    PY
+                  </span>
+                  <span className="absolute left-[18%] sm:left-[20%] top-1/2 -translate-y-1/2 -rotate-90 origin-center font-mono text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.24em] text-white/90 whitespace-nowrap">
+                    Python · AI · Full-Stack
                   </span>
                 </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#7c5cff]/20 px-2.5 py-0.5 text-[10px] font-medium text-[#b8a7ff]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#7c5cff]" />
-                  Open to Work
+              </motion.div>
+
+              {/* Sweeping Animated Squiggly Line */}
+              <motion.svg
+                aria-hidden="true"
+                viewBox="0 0 460 220"
+                fill="none"
+                style={{
+                  x: fgTranslateX,
+                  y: fgTranslateY,
+                  transform: "translateZ(45px)",
+                }}
+                className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 w-full h-auto z-30"
+              >
+                <motion.path
+                  d="M 12 168 C 44 108, 72 192, 108 132 C 144 72, 168 176, 212 108 C 256 40, 286 154, 338 82 C 374 32, 412 104, 448 56"
+                  stroke="#0f0f12"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  initial={{ pathLength: 0, opacity: 0 }}
+                  animate={{ pathLength: 1, opacity: 0.9 }}
+                  transition={{ duration: 1.4, delay: 0.3, ease: "easeInOut" }}
+                />
+              </motion.svg>
+
+              {/* 3D Floating Transparent Character Cutout */}
+              <motion.div
+                animate={{ y: [0, -10, 0] }}
+                transition={{
+                  duration: 4.5,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                style={{ transform: "translateZ(25px)" }}
+                className="relative z-20 flex items-end justify-center w-[280px] sm:w-[330px] lg:w-[350px]"
+              >
+                <Image
+                  src="/hero-developer.png"
+                  alt="3D illustration of Bavankumar Baskar, Software Engineer"
+                  width={864}
+                  height={1152}
+                  priority
+                  className="w-full h-auto object-contain drop-shadow-[0_26px_32px_rgba(15,15,18,0.24)]"
+                />
+              </motion.div>
+
+              {/* Floating 3D Status Pill (top-right) */}
+              <motion.div
+                animate={{ y: [0, -6, 0] }}
+                transition={{
+                  duration: 3.6,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: 0.4,
+                }}
+                style={{
+                  x: fgTranslateX,
+                  y: fgTranslateY,
+                  transform: "translateZ(65px)",
+                }}
+                className="absolute top-6 right-2 sm:right-4 z-40 inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white/95 backdrop-blur-md px-3.5 py-1.5 text-[11px] font-semibold text-[#0f0f12] shadow-lg shadow-black/10 whitespace-nowrap"
+              >
+                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+                Open to Work
+              </motion.div>
+
+              {/* Floating 3D Stack Pill (bottom-left) */}
+              <motion.div
+                animate={{ y: [0, 6, 0] }}
+                transition={{
+                  duration: 4,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: 0.8,
+                }}
+                style={{
+                  x: fgTranslateX,
+                  y: fgTranslateY,
+                  transform: "translateZ(70px)",
+                }}
+                className="absolute bottom-5 left-2 sm:left-4 z-40 flex items-center gap-2.5 rounded-2xl border border-neutral-800 bg-[#0f0f12]/95 backdrop-blur-md px-4 py-2.5 text-white shadow-xl shadow-[#7c5cff]/20"
+              >
+                <div className="min-w-0">
+                  <div className="text-xs font-semibold text-white whitespace-nowrap">
+                    {portfolioData.profile.name}
+                  </div>
+                  <div className="font-mono text-[10px] text-[#b8a7ff] whitespace-nowrap">
+                    Python · Next.js · AI/ML
+                  </div>
+                </div>
+                <span className="shrink-0 rounded-md bg-[#7c5cff] px-2 py-1 font-mono text-[10px] font-bold text-white">
+                  3+ Apps
                 </span>
-              </div>
-
-              <div className="mt-4 font-mono text-xs leading-relaxed text-neutral-300 space-y-1.5">
-                <div>
-                  <span className="text-[#7c5cff]">name</span> ={" "}
-                  <span className="text-white">&quot;{portfolioData.profile.name}&quot;</span>
-                </div>
-                <div>
-                  <span className="text-[#7c5cff]">role</span> ={" "}
-                  <span className="text-emerald-300">&quot;Software Developer&quot;</span>
-                </div>
-                <div>
-                  <span className="text-[#7c5cff]">stack</span> = [
-                  <span className="text-amber-200">&quot;Python&quot;</span>,{" "}
-                  <span className="text-amber-200">&quot;FastAPI&quot;</span>,{" "}
-                  <span className="text-amber-200">&quot;Django&quot;</span>,{" "}
-                  <span className="text-amber-200">&quot;Next.js&quot;</span>]
-                </div>
-                <div>
-                  <span className="text-[#7c5cff]">ai_ml</span> = [
-                  <span className="text-sky-300">&quot;RAG&quot;</span>,{" "}
-                  <span className="text-sky-300">&quot;LangChain&quot;</span>,{" "}
-                  <span className="text-sky-300">&quot;OpenCV&quot;</span>]
-                </div>
-              </div>
-
-              <div className="mt-5 grid grid-cols-2 gap-2.5 border-t border-white/10 pt-3.5">
-                <div className="rounded-lg bg-white/5 px-3 py-2">
-                  <div className="font-mono text-base font-bold text-white">3+</div>
-                  <div className="text-[10px] text-neutral-400">Live Production Apps</div>
-                </div>
-                <div className="rounded-lg bg-white/5 px-3 py-2">
-                  <div className="font-mono text-base font-bold text-[#b8a7ff]">4+</div>
-                  <div className="text-[10px] text-neutral-400">Python &amp; AI Projects</div>
-                </div>
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
           </motion.div>
         </div>
 
