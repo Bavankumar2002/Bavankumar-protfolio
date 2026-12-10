@@ -263,7 +263,7 @@ export function HeroSection() {
               >
                 <div className="relative flex items-center justify-center">
                   <span className="font-black tracking-tighter text-[#7c5cff]/85 text-[13.5rem] sm:text-[16.5rem] lg:text-[18rem] leading-none">
-                    PY
+                    BK
                   </span>
                   <span className="absolute left-[18%] sm:left-[20%] top-1/2 -translate-y-1/2 -rotate-90 origin-center font-mono text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.24em] text-white/90 whitespace-nowrap">
                     Python · AI · Full-Stack
