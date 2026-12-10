@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 
 const navItems = [
@@ -17,12 +17,29 @@ const navItems = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [theme, setTheme] = useState<"light" | "dark">("light");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem("theme");
+    const initial = saved === "dark" ? "dark" : "light";
+    setTheme(initial);
+    document.documentElement.classList.toggle("dark", initial === "dark");
+    document.documentElement.style.colorScheme = initial;
+  }, []);
+
+  const toggleTheme = () => {
+    const next = theme === "light" ? "dark" : "light";
+    setTheme(next);
+    window.localStorage.setItem("theme", next);
+    document.documentElement.classList.toggle("dark", next === "dark");
+    document.documentElement.style.colorScheme = next;
+  };
 
   return (
     <motion.header
@@ -31,8 +48,8 @@ export function Navbar() {
       transition={{ duration: 0.5, ease: "easeOut" }}
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         scrolled
-          ? "bg-white/95 backdrop-blur-xl border-b border-neutral-200 py-3.5 shadow-sm shadow-black/5"
-          : "bg-white/85 backdrop-blur-md border-b border-neutral-100 py-4"
+          ? "bg-white/95 dark:bg-[#0f0f14]/95 backdrop-blur-xl border-b border-neutral-200 dark:border-neutral-800 py-3.5 shadow-sm shadow-black/5"
+          : "bg-white/85 dark:bg-[#0f0f14]/85 backdrop-blur-md border-b border-neutral-100 dark:border-neutral-800/70 py-4"
       }`}
     >
       {/* Subtle decorative purple circle peeking from top-left without overlapping nav text */}
@@ -47,7 +64,7 @@ export function Navbar() {
         {/* Left: Brand mark + brand name */}
         <a
           href="#home"
-          className="group flex items-center gap-2.5 text-sm font-bold tracking-tight text-[#0f0f12]"
+          className="group flex items-center gap-2.5 text-sm font-bold tracking-tight text-[#0f0f12] dark:text-white"
         >
           <span className="flex h-7 w-7 items-center justify-center rounded-full shadow-sm transition-transform group-hover:scale-105">
             <svg
@@ -65,7 +82,7 @@ export function Navbar() {
               />
             </svg>
           </span>
-          <span className="text-[15px] font-bold tracking-tight text-[#0f0f12]">
+          <span className="text-[15px] font-bold tracking-tight text-[#0f0f12] dark:text-white">
             {portfolioData.profile.shortName}
             <span className="text-[#7c5cff]">.dev</span>
           </span>
@@ -77,25 +94,39 @@ export function Navbar() {
             <a
               key={item.href}
               href={item.href}
-              className="text-sm font-semibold text-[#0f0f12] transition-colors hover:text-[#7c5cff]"
+              className="text-sm font-semibold text-[#0f0f12] dark:text-neutral-200 transition-colors hover:text-[#7c5cff] dark:hover:text-[#9b82ff]"
             >
               {item.label}
             </a>
           ))}
         </nav>
 
-        {/* Right: Outlined Contact Me button */}
-        <div className="flex items-center gap-3">
+        {/* Right: Theme Toggle + Outlined Contact Me button */}
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
+            title={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
+            className="inline-flex items-center justify-center rounded-md border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#16161e] p-2 text-neutral-800 dark:text-neutral-200 transition-colors hover:border-[#7c5cff] hover:text-[#7c5cff] dark:hover:border-[#7c5cff] dark:hover:text-[#9b82ff]"
+          >
+            {theme === "light" ? (
+              <Moon className="h-4 w-4" />
+            ) : (
+              <Sun className="h-4 w-4" />
+            )}
+          </button>
+
           <a
             href="#contact"
-            className="hidden sm:inline-flex items-center justify-center rounded-md border border-neutral-800 bg-white px-4 py-2 text-xs font-semibold text-[#0f0f12] transition-all hover:bg-[#0f0f12] hover:text-white"
+            className="hidden sm:inline-flex items-center justify-center rounded-md border border-neutral-800 dark:border-neutral-600 bg-white dark:bg-[#16161e] px-4 py-2 text-xs font-semibold text-[#0f0f12] dark:text-white transition-all hover:bg-[#0f0f12] hover:text-white dark:hover:bg-[#7c5cff] dark:hover:border-[#7c5cff]"
           >
             Contact Me
           </a>
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex md:hidden items-center justify-center rounded-md border border-neutral-300 bg-white p-2 text-neutral-800 hover:bg-neutral-100"
+            className="inline-flex md:hidden items-center justify-center rounded-md border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#16161e] p-2 text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800"
             aria-label="Toggle navigation"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -107,7 +138,7 @@ export function Navbar() {
         <motion.div
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="md:hidden border-b border-neutral-200 bg-white/95 backdrop-blur-xl px-6 py-4"
+          className="md:hidden border-b border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-[#0f0f14]/95 backdrop-blur-xl px-6 py-4"
         >
           <div className="flex flex-col gap-2">
             {navItems.map((item) => (
@@ -115,7 +146,7 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-md px-3 py-2 text-sm font-medium text-neutral-700 hover:bg-[#7c5cff]/10 hover:text-[#7c5cff]"
+                className="rounded-md px-3 py-2 text-sm font-medium text-neutral-700 dark:text-neutral-200 hover:bg-[#7c5cff]/10 hover:text-[#7c5cff]"
               >
                 {item.label}
               </a>
@@ -123,7 +154,7 @@ export function Navbar() {
             <a
               href="#contact"
               onClick={() => setMobileOpen(false)}
-              className="mt-1 inline-flex items-center justify-center rounded-md border border-neutral-800 px-4 py-2 text-xs font-semibold text-[#0f0f12]"
+              className="mt-1 inline-flex items-center justify-center rounded-md border border-neutral-800 dark:border-neutral-600 px-4 py-2 text-xs font-semibold text-[#0f0f12] dark:text-white"
             >
               Contact Me
             </a>

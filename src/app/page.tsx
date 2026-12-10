@@ -10,7 +10,7 @@ import { ContactSection } from "@/components/ContactSection";
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen bg-[#faf8f5] text-stone-900">
+    <div className="relative min-h-screen bg-[#faf8f5] dark:bg-[#0b0b0f] text-stone-900 dark:text-neutral-100 transition-colors duration-300">
       <ScrollProgress />
       <Navbar />
       <main>
