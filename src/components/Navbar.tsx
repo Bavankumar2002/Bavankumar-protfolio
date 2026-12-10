@@ -43,16 +43,26 @@ export function Navbar() {
       )}
 
       <div className="relative mx-auto flex max-w-6xl items-center justify-between px-6">
-        {/* Left: Purple crescent mark + brand name */}
+        {/* Left: Brand mark + brand name */}
         <a
           href="#about"
           className="group flex items-center gap-2.5 text-sm font-bold tracking-tight text-[#0f0f12]"
         >
-          <span className="relative flex h-7 w-7 items-center justify-center rounded-full bg-[#7c5cff] text-white shadow-sm transition-transform group-hover:scale-105">
-            <span className="absolute right-0.5 h-4 w-4 rounded-full bg-white/95" />
-            <span className="relative z-10 -ml-1.5 font-mono text-[10px] font-extrabold text-white">
-              B
-            </span>
+          <span className="flex h-7 w-7 items-center justify-center rounded-full shadow-sm transition-transform group-hover:scale-105">
+            <svg
+              viewBox="0 0 32 32"
+              fill="none"
+              aria-hidden="true"
+              className="h-7 w-7"
+            >
+              <circle cx="16" cy="16" r="16" fill="#7c5cff" />
+              <path
+                fill="#ffffff"
+                fillRule="evenodd"
+                clipRule="evenodd"
+                d="M10.5 8H17.5C20.5 8 22.3 9.6 22.3 12C22.3 13.7 21.3 14.9 19.7 15.4C21.8 15.9 23 17.4 23 19.5C23 22.2 20.9 24 17.7 24H10.5V8ZM13.7 10.6V14.4H17.1C18.4 14.4 19.2 13.7 19.2 12.5C19.2 11.3 18.4 10.6 17.1 10.6H13.7ZM13.7 17V21.3H17.4C18.9 21.3 19.8 20.5 19.8 19.15C19.8 17.8 18.9 17 17.4 17H13.7Z"
+              />
+            </svg>
           </span>
           <span className="text-[15px] font-bold tracking-tight text-[#0f0f12]">
             {portfolioData.profile.shortName}
