@@ -31,7 +31,7 @@ export function ContactSection() {
         >
           <div className="max-w-2xl">
             <span className="font-mono text-xs uppercase tracking-widest text-[#7c5cff]">
-              05 / Let&apos;s Connect
+              06 / Let&apos;s Connect
             </span>
             <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-[#0f0f12]">
               Ready to build something impactful?

@@ -6,7 +6,8 @@ import { Menu, X } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 
 const navItems = [
-  { label: "Home", href: "#about" },
+  { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
@@ -45,7 +46,7 @@ export function Navbar() {
       <div className="relative mx-auto flex max-w-6xl items-center justify-between px-6">
         {/* Left: Brand mark + brand name */}
         <a
-          href="#about"
+          href="#home"
           className="group flex items-center gap-2.5 text-sm font-bold tracking-tight text-[#0f0f12]"
         >
           <span className="flex h-7 w-7 items-center justify-center rounded-full shadow-sm transition-transform group-hover:scale-105">

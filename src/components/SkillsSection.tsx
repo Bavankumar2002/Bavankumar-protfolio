@@ -15,7 +15,7 @@ export function SkillsSection() {
           transition={{ duration: 0.55 }}
         >
           <span className="font-mono text-xs uppercase tracking-widest text-[#7c5cff]">
-            03 / Technical Arsenal
+            04 / Technical Arsenal
           </span>
           <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-[#0f0f12]">
             Full-Stack, AI &amp; Data Stack

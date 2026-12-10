@@ -27,7 +27,7 @@ export function ProjectsSection() {
             transition={{ duration: 0.55 }}
           >
             <span className="font-mono text-xs uppercase tracking-widest text-[#7c5cff]">
-              02 / Featured Projects
+              03 / Featured Projects
             </span>
             <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-[#0f0f12]">
               AI, Data &amp; Full-Stack Engineering

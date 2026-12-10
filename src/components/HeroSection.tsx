@@ -61,7 +61,7 @@ export function HeroSection() {
 
   return (
     <section
-      id="about"
+      id="home"
       ref={containerRef}
       className="relative min-h-screen flex flex-col justify-center bg-white pt-28 pb-16 overflow-hidden"
     >

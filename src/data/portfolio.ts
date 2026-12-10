@@ -51,6 +51,32 @@ export const portfolioData = {
     github: "https://github.com/Bavankumar2002",
     availability: "Open to Software Engineering, Full-Stack, Python, AI/ML & Data Roles",
   },
+  about: {
+    eyebrow: "01 / About Me",
+    heading: "Engineering Reliable Software, Data & AI Systems",
+    paragraphs: [
+      "I'm Bavankumar Baskar, a Computer Science and Engineering graduate (B.Tech, CGPA 8.75) from K.L.N College of Engineering, based in Madurai, India. I specialize in turning complex requirements into clean, production-ready web, mobile, and data applications.",
+      "Currently working as a Software Developer at Shreetech Innovative IT R&D, I build full-stack web platforms with Next.js and Python, cross-platform React Native mobile apps, automated Python/SQL data validation pipelines, and machine learning workflows.",
+    ],
+    pillars: [
+      {
+        title: "Full-Stack Web & Mobile",
+        detail: "Production SSR web apps in Next.js & React.js alongside cross-platform React Native mobile apps.",
+      },
+      {
+        title: "Python & Backend APIs",
+        detail: "Scalable RESTful services, ORM modeling, and automation with Django, FastAPI, Flask, and SQL.",
+      },
+      {
+        title: "Generative AI & ML",
+        detail: "RAG pipelines, LangChain, LLM integrations, and OpenCV/scikit-learn computer vision systems.",
+      },
+      {
+        title: "Data & BI Analytics",
+        detail: "Automated Pandas/SQL ETL & quality-control pipelines feeding interactive Power BI dashboards.",
+      },
+    ],
+  },
   stats: [
     { label: "B.Tech CSE CGPA", value: "8.75", detail: "K.L.N College of Engineering" },
     { label: "Live Production Apps", value: "3+", detail: "Web & Cross-Platform Mobile" },

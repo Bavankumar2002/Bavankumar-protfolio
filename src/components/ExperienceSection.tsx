@@ -27,7 +27,7 @@ export function ExperienceSection() {
           transition={{ duration: 0.55 }}
         >
           <span className="font-mono text-xs uppercase tracking-widest text-[#7c5cff]">
-            01 / Experience &amp; Live Deliverables
+            02 / Experience &amp; Live Deliverables
           </span>
           <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-[#0f0f12]">
             Building Production Systems

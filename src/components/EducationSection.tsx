@@ -15,7 +15,7 @@ export function EducationSection() {
           transition={{ duration: 0.55 }}
         >
           <span className="font-mono text-xs uppercase tracking-widest text-[#7c5cff]">
-            04 / Credentials
+            05 / Credentials
           </span>
           <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-[#0f0f12]">
             Education &amp; Certifications
