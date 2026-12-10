@@ -334,35 +334,6 @@ export function HeroSection() {
                 <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
                 Open to Work
               </motion.div>
-
-              {/* Floating 3D Stack Pill (bottom-left) */}
-              <motion.div
-                animate={{ y: [0, 6, 0] }}
-                transition={{
-                  duration: 4,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: 0.8,
-                }}
-                style={{
-                  x: fgTranslateX,
-                  y: fgTranslateY,
-                  transform: "translateZ(70px)",
-                }}
-                className="absolute bottom-5 left-2 sm:left-4 z-40 flex items-center gap-2.5 rounded-2xl border border-neutral-800 bg-[#0f0f12]/95 backdrop-blur-md px-4 py-2.5 text-white shadow-xl shadow-[#7c5cff]/20"
-              >
-                <div className="min-w-0">
-                  <div className="text-xs font-semibold text-white whitespace-nowrap">
-                    {portfolioData.profile.name}
-                  </div>
-                  <div className="font-mono text-[10px] text-[#b8a7ff] whitespace-nowrap">
-                    Python · Next.js · AI/ML
-                  </div>
-                </div>
-                <span className="shrink-0 rounded-md bg-[#7c5cff] px-2 py-1 font-mono text-[10px] font-bold text-white">
-                  3+ Apps
-                </span>
-              </motion.div>
             </motion.div>
           </motion.div>
         </div>
